@@ -18,6 +18,12 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    with open(path, "r", encoding="utf-8") as verify:
+        written = verify.read()
+    if written != LINE:
+        raise SystemExit("entry.txt does not match the intended line")
+    if not 1 <= len(written) <= 200 or not written.strip():
+        raise SystemExit("entry.txt falls outside the 1-200 character gate")
 
 
 if __name__ == "__main__":
